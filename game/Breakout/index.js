@@ -77,6 +77,26 @@ const pad = {
     y: 128
 };
 
+function decodeBlock(c) {
+    const h = c & 0b11111;
+    c = c >> 5;
+    const w = c & 0b11111;
+    c = c >> 5;
+    const y = c & 0b11111;
+    c = c >> 5;
+    const x = c & 0b11111;
+    c = c >> 5;
+    const s = c & 0b11;
+
+    return {
+        s: s ? 1 : -1,
+        x: x * blockSize,
+        y: y * blockSize + 8,
+        w: w * blockSize,
+        h: h * blockSize
+    };
+}
+
 let stage0 = [
 1,2,1,2,1,1,4,1,2,1,1,6,1,2,1,1,8,1,2,1,1,10,1,2,1,1,12,1,2,1,1,14,1,2,1,1,16,1,2,1,1,2,2,2,1,1,4,2,2,1,
 1,6,2,2,1,1,8,2,2,1,1,10,2,2,1,1,12,2,2,1,1,14,2,2,1,1,16,2,2,1,1,2,3,2,1,1,4,3,2,1,1,6,3,2,1,1,8,3,2,1,
@@ -87,45 +107,60 @@ let stage0 = [
 1,10,8,2,1,1,12,8,2,1,1,14,8,2,1,1,16,8,2,1,
 ];
 
+let stages = [
+    0x110441,0x120441,0x130441,0x140441,0x150441,0x160441,0x170441,0x180441,0x110841,0x120841,
+    0x130841,0x140841,0x150841,0x160841,0x170841,0x180841,0x110c41,0x120c41,0x130c41,0x140c41,
+    0x150c41,0x160c41,0x170c41,0x180c41,0x111041,0x121041,0x131041,0x141041,0x151041,0x161041,
+    0x171041,0x181041,0x111441,0x121441,0x131441,0x141441,0x151441,0x161441,0x171441,0x181441,
+    0x111841,0x121841,0x131841,0x141841,0x151841,0x161841,0x171841,0x181841,0x111c41,0x121c41,
+    0x131c41,0x141c41,0x151c41,0x161c41,0x171c41,0x181c41,0x112041,0x122041,0x132041,0x142041,
+    0x152041,0x162041,0x172041,0x182041,0x12601,
+];
+
 let block = [];
 
 const blockNumX = 8;
 const blockNumY = 8;
 const blockSizeW = 16;
 const blockSizeH = 8;
+
 function initStage(index) {
     block = [];
-    if (index === 0) {
-        for (let j = 0; j < blockNumY; j++) {
-            for (let i = 0; i < blockNumX; i++) {
-                block.push({
-                    x: i * blockSizeW + 16,
-                    y: j * blockSizeH + 24,
-                    w: blockSizeW,
-                    h: blockSizeH,
-                    s: 1
-                });
-                console.log(1, i * blockSizeW + 16, j * blockSizeH + 24, blockSizeW, blockSizeH);
-            }
+    // if (index === 0) {
+    //     for (let j = 0; j < blockNumY; j++) {
+    //         for (let i = 0; i < blockNumX; i++) {
+    //             block.push({
+    //                 x: i * blockSizeW + 16,
+    //                 y: j * blockSizeH + 24,
+    //                 w: blockSizeW,
+    //                 h: blockSizeH,
+    //                 s: 1
+    //             });
+    //             console.log(1, i * blockSizeW + 16, j * blockSizeH + 24, blockSizeW, blockSizeH);
+    //         }
+    //     }
+    //     block.push({
+    //         x: 16,
+    //         y: 8 * blockSizeH + 24,
+    //         w: blockSizeW * 8,
+    //         h: blockSizeH,
+    //         s: -1
+    //     });
+    // } else {
+    //     // for (let i = 0; i < stage0.length; i += 5) {
+    //     //     block.push({
+    //     //         s: stage0[i],
+    //     //         x: stage0[i + 1] * 8,
+    //     //         y: stage0[i + 2] * 8 + 8,
+    //     //         w: stage0[i + 3] * 8,
+    //     //         h: stage0[i + 4] * 8,
+    //     //     });
+    //     // }
+    // }
+
+            for (let i = 0; i < stages.length; i++) {
+            block.push(decodeBlock(stages[i]));
         }
-        block.push({
-            x: 16,
-            y: 8 * blockSizeH + 24,
-            w: blockSizeW * 8,
-            h: blockSizeH,
-            s: -1
-        });
-    } else {
-        for (let i = 0; i < stage0.length; i += 5) {
-            block.push({
-                s: stage0[i],
-                x: stage0[i + 1] * 8,
-                y: stage0[i + 2] * 8 + 8,
-                w: stage0[i + 3] * 8,
-                h: stage0[i + 4] * 8,
-            });
-        }
-    }
 }
 
 
