@@ -151,15 +151,13 @@ function decodeBlock(c) {
     c = c >> 5;
     const s = c & 0b11;
 
-    const b = {
+    return {
         s: s ? 1 : -1,
         x: x,
         y: y,
         w: w,
         h: h
     };
-
-    return b;
 }
 
 document.getElementById('export').addEventListener('click', e => {
