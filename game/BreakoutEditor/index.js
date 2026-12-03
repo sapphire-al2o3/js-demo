@@ -235,7 +235,6 @@ const W = canvas.width;
 const H = canvas.height;
 const T = 8;
 
-const padW = 24;
 let x = 80;
 let y = 120;
 
@@ -246,11 +245,6 @@ const stageH = 18;
 const offsetX = 8;
 const offsetY = -24;
 
-
-let stage0 = [
-    [1,0,0,2,1],[1,2,0,2,1],[1,4,0,2,1],
-
-];
 let block = [];
 let map = [];
 
@@ -273,102 +267,6 @@ function initStage() {
             const k = b.y * stageW + b.x;
             map[k] = b;
             map[k + 1] = b;
-        }
-    }
-    // block.push({
-    //     x: 16,
-    //     y: 8 * blockSizeH + 24,
-    //     w: blockSizeW * 8,
-    //     h: blockSizeH,
-    //     s: -1
-    // });
-}
-
-
-let frame = 0;
-let pause = false;
-let gameover = false;
-let score = 0;
-let life = 1;
-
-const numPatterns5x6 = [
-    0x1DBDEF6E,
-    0x1C6318C6,
-    0x1DB1999F,
-    0x1DB30F6E,
-    0x0EFDEFE3,
-    0x3F8F0C7E,
-    0x1D8F6F6E,
-    0x3FB198C6,
-    0x1DB76F6E,
-    0x1DBDBC6E
-];
-const numW = 5;
-const numH = 6;
-
-function fillNum(n, x, y, size = 1) {
-    let d = n;
-    let charSize = size * (numW + 1);
-    let k = 0;
-    do {
-        let p = numPatterns5x6[d % 10];
-        let b = numW * numH - 1;
-        for (let i = 0; i < numH; i++) {
-            for (let j = 0; j < numW; j++) {
-                if ((p >> b) & 1) {
-                    ctx.fillRect(j * size + x - charSize * k, i * size + y, size, size);
-                }
-                b--;
-            }
-        }
-        d = d / 10 ^ 0;
-        k++;
-    } while (d > 0)
-}
-
-const charPatterns5x6 = [
-    0x1DBDFF7B,
-    0x3DBF6F7E,
-    0x1DBC636E,
-    0x3DBDEF7E,
-    0x3F8F631F,
-    0x3F8F6318,
-    0x1D8C6F6E,
-    0x37BFEF7B,
-    0x0C6318C6,
-    0x0631EF6E,
-    0x37BF6F7B,
-    0x318C631F,
-    0x23BFFF7B,
-    0x27BFFF79,
-    0x1DBDEF6E,
-    0x3DBDEFD8,
-    0x1DBDFF6F,
-    0x3DBDFB7B,
-    0x1F8E38FE,
-    0x3E6318C6,
-    0x37BDEF6E,
-    0x37BDEDC4,
-    0x37BFFF71,
-    0x37B76F7B,
-    0x37B78CC6,
-    0x3E33331F
-];
-
-function fillText(s, x, y, size = 1) {
-    let charSize = size * 6;
-
-    for (let k = 0; k < s.length; k++) {
-        let d = s[k].charCodeAt(0) - 'A'.charCodeAt(0);
-        let p = charPatterns5x6[d];
-        let b = 0;
-        for (let i = 6 - 1; i >= 0; i--) {
-            for (let j = 5 - 1; j >= 0; j--) {
-                if ((p >> b) & 1) {
-                    ctx.fillRect(j * size + x + charSize * k, i * size + y, size, size);
-                }
-                b++;
-            }
         }
     }
 }
