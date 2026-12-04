@@ -2,6 +2,7 @@ const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 
 const hard = document.getElementById('hard');
+const life = document.getElementById('life');
 const textarea = document.getElementById('output');
 const size = 16;
 
@@ -84,12 +85,13 @@ canvas.addEventListener('mouseup', e => {
         const maxX = Math.max(start.x, x);
         const maxY = Math.max(start.y, y);
 
+        const l = parseInt(life.value, 10);
         const b = {
             x: minX,
             y: minY,
             w: maxX - minX + 1,
             h: maxY - minY + 1,
-            s: hard.checked ? -1 : 1
+            s: hard.checked ? -1 : l
         };
         for (let i = 0; i < b.h; i++) {
             for (let j = 0; j < b.w; j++) {
