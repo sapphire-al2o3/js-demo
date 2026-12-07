@@ -4,7 +4,6 @@ const ctx = canvas.getContext('2d');
 const width = canvas.width;
 const height = canvas.height;
 
-// const offscreen = new OffscreenCanvas(256, 256);
 const patternCanvas = document.getElementById('pattern');
 const patternCtx = patternCanvas.getContext('2d');
 
@@ -27,7 +26,7 @@ ctx.clearRect(0, 0, canvas.width, canvas.height);
 
 console.time();
 ctx.fillStyle = pattern;
-ctx.fillRect(0, 0, width / 2, height);
+ctx.fillRect(0, 0, width / 2, height / 2);
 console.timeEnd();
 
 patternCtx.fillStyle = '#0FF';
@@ -40,5 +39,26 @@ for (let i = 0; i < 4; i++) {
 
 console.time();
 ctx.fillStyle = pattern;
-ctx.fillRect(width / 2, 0, width / 2, height);
+ctx.fillRect(width / 2, 0, width / 2, height / 2);
 console.timeEnd();
+
+const offscreen = new OffscreenCanvas(32, 32);
+const offscreenCtx = offscreen.getContext('2d');
+
+const image = offscreenCtx.getImageData(0, 0, 32, 32);
+const data = image.data;
+for (let i = 0; i < 32 * 32; i++) {
+    data[i * 4] = i % 7 === 0 || i % 5 === 0 ? 255 : 0;
+    data[i * 4 + 1] = 255;
+    data[i * 4 + 2] = 255;
+    data[i * 4 + 3] = 255;
+}
+offscreenCtx.putImageData(image, 0, 0);
+
+pattern = ctx.createPattern(offscreen, 'repeat');
+
+
+console.time('offscreen');
+ctx.fillStyle = pattern;
+ctx.fillRect(0, height / 2, width / 2, height / 2);
+console.timeEnd('offscreen');
