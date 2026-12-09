@@ -47,16 +47,18 @@ const offscreenCtx = offscreen.getContext('2d');
 
 const image = offscreenCtx.getImageData(0, 0, 32, 32);
 const data = image.data;
-for (let i = 0; i < 32 * 32; i++) {
-    data[i * 4] = i % 7 === 0 || i % 5 === 0 ? 255 : 0;
-    data[i * 4 + 1] = 255;
-    data[i * 4 + 2] = 255;
-    data[i * 4 + 3] = 255;
+for (let i = 0; i < 32; i++) {
+    for (let j = 0; j < 32; j++) {
+        let k = (i * 32 + j) * 4;
+        data[k] = (i + j) % 2 === 0 ? 255 : 0;
+        data[k + 1] = 255;
+        data[k + 2] = 255;
+        data[k + 3] = 255;
+    }
 }
 offscreenCtx.putImageData(image, 0, 0);
 
 pattern = ctx.createPattern(offscreen, 'repeat');
-
 
 console.time('offscreen');
 ctx.fillStyle = pattern;
