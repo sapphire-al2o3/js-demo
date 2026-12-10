@@ -279,6 +279,19 @@ const colors = [
     '#26560a'
 ];
 
+const offscreen = new OffscreenCanvas(2, 2);
+const offscreenCtx = offscreen.getContext('2d');
+
+
+offscreenCtx.fillStyle = colors[1];
+offscreenCtx.fillRect(0, 0, 1, 1);
+offscreenCtx.fillRect(1, 1, 1, 1);
+offscreenCtx.fillStyle = colors[2];
+offscreenCtx.fillRect(0, 1, 1, 1);
+offscreenCtx.fillRect(1, 0, 1, 1);
+
+const pattern = ctx.createPattern(offscreen, 'repeat');
+
 function drawBall() {
     const x = ball.x ^ 0;
     const y = ball.y ^ 0;
@@ -306,6 +319,13 @@ function drawBlock() {
     for (let i = 0; i < block.length; i++) {
         if (block[i].s === -1) {
             ctx.fillRect(block[i].x * size, block[i].y * size, block[i].w * size, block[i].h * size);
+        }
+    }
+
+    ctx.fillStyle = pattern;
+    for (let i = 0; i < block.length; i++) {
+        if (block[i].s === 2) {
+            ctx.fillRect(block[i].x * size, block[i].y * size, block[i].w * size - 1, block[i].h * size - 1);
         }
     }
 }
