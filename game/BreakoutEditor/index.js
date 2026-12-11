@@ -182,7 +182,7 @@ document.getElementById('export').addEventListener('click', e => {
         bytes[k++] = b.h;
     }
     // let text = bytes.toBase64({ alphabet: "base64url", omitPadding: true });
-    textarea.textContent = output.join('');
+    textarea.value = output.join('');
 });
 
 document.getElementById('import').addEventListener('click', e => {
@@ -195,7 +195,7 @@ document.getElementById('import').addEventListener('click', e => {
         }
     }
 
-    const text = textarea.textContent;
+    const text = textarea.value;
     const blocks = text.split(',');
     // for (let i = 0; i < blocks.length; i += 5) {
     for (let i = 0; i < blocks.length; i++) {
