@@ -154,7 +154,7 @@ function decodeBlock(c) {
     const s = c & 0b11;
 
     return {
-        s: s ? 1 : -1,
+        s: s === 0 ? -1 : s,
         x: x,
         y: y,
         w: w,
@@ -281,7 +281,6 @@ const colors = [
 
 const offscreen = new OffscreenCanvas(2, 2);
 const offscreenCtx = offscreen.getContext('2d');
-
 
 offscreenCtx.fillStyle = colors[1];
 offscreenCtx.fillRect(0, 0, 1, 1);
