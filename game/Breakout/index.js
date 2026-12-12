@@ -90,7 +90,7 @@ function decodeBlock(c) {
     const s = c & 0b11;
 
     return {
-        s: s ? 1 : -1,
+        s: s === 0 ? -1 : s,
         x: x * blockSize,
         y: y * blockSize + offset,
         w: w * blockSize,
@@ -99,6 +99,16 @@ function decodeBlock(c) {
 }
 
 let stages = [];
+
+stages.push([
+0x212441,0x222441,0x232441,0x242441,0x252441,0x262441,0x272441,0x282441,0x211c41,0x221c41,
+0x231c41,0x241c41,0x251c41,0x261c41,0x271c41,0x281c41,0x211441,0x221441,0x231441,0x241441,
+0x251441,0x261441,0x271441,0x281441,0x210c41,0x220c41,0x230c41,0x240c41,0x250c41,0x260c41,
+0x270c41,0x280c41,0x112041,0x122041,0x132041,0x142041,0x152041,0x162041,0x172041,0x182041,
+0x111841,0x121841,0x131841,0x141841,0x151841,0x161841,0x171841,0x181841,0x111041,0x121041,
+0x131041,0x141041,0x151041,0x161041,0x171041,0x181041,
+]);
+
 stages.push([
     0x120c41,0x130c41,0x140c41,0x150c41,0x160c41,0x170c41,0x121041,0x131041,0x141041,0x151041,
     0x161041,0x171041,0x121c41,0x131c41,0x141c41,0x151c41,0x161c41,0x171c41,0x122041,0x132041,
@@ -253,6 +263,18 @@ const colors = [
     '#26560a'
 ];
 
+const offscreen = new OffscreenCanvas(2, 2);
+const offscreenCtx = offscreen.getContext('2d');
+
+offscreenCtx.fillStyle = colors[1];
+offscreenCtx.fillRect(0, 0, 1, 1);
+offscreenCtx.fillRect(1, 1, 1, 1);
+offscreenCtx.fillStyle = colors[2];
+offscreenCtx.fillRect(0, 1, 1, 1);
+offscreenCtx.fillRect(1, 0, 1, 1);
+
+const pattern = ctx.createPattern(offscreen, 'repeat');
+
 function drawBall() {
     const x = ball.x ^ 0;
     const y = ball.y ^ 0;
@@ -280,6 +302,13 @@ function drawBlock() {
     for (let i = 0; i < block.length; i++) {
         if (block[i].s === -1) {
             ctx.fillRect(block[i].x, block[i].y, block[i].w, block[i].h);
+        }
+    }
+
+    ctx.fillStyle = pattern;
+    for (let i = 0; i < block.length; i++) {
+        if (block[i].s === 2) {
+            ctx.fillRect(block[i].x, block[i].y, block[i].w - 1, block[i].h - 1);
         }
     }
 }
