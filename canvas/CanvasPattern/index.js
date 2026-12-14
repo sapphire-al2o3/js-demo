@@ -92,6 +92,11 @@ async function drawImageBitmap() {
 
     // ImageBitmapだと100倍くらい遅い
     // 初回描画時になにか生成している？
+
+    // 1回描画しておけば次からは変わらない速度になる
+    // ctx.fillStyle = pattern;
+    // ctx.fillRect(width / 2, height / 2, W, H);
+
     console.time('imagebitmap');
     ctx.fillStyle = pattern;
     ctx.fillRect(width / 2, height / 2, width / 2, height / 2);
