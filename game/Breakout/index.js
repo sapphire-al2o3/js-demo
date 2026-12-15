@@ -315,14 +315,20 @@ function drawBlock() {
 
 function drawLife() {
     ctx.fillStyle = colors[0];
-    fillText('BALL', 10, 1, 1);
-    fillNum(life, 40, 1, 1);
+    fillText('BALL', 4, 1, 1);
+    fillNum(life, 32, 1, 1);
 }
 
 function drawScore() {
     ctx.fillStyle = colors[0];
     fillText('SCORE', 100, 1, 1);
-    fillNum(score, 150, 1, 1);
+    fillNum(score, 152, 1, 1);
+}
+
+function drawStage() {
+    ctx.fillStyle = colors[0];
+    fillText('STAGE', 52, 1, 1);
+    fillNum(stageIndex + 1, 82, 1, 1);
 }
 
 function draw() {
@@ -343,6 +349,7 @@ function draw() {
 
     drawScore();
     drawLife();
+    drawStage();
 
     if (phase === 0) {
         let a = (Math.abs(startAngle - 2)  + 1) * Math.PI / 5 + Math.PI * 0.5;
