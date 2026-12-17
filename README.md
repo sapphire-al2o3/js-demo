@@ -169,6 +169,7 @@ https://sapphire-al2o3.github.io/js-demo/
 - [タイルマップ](https://sapphire-al2o3.github.io/js-demo/canvas/TileMap/)
 - [ルーレット](https://sapphire-al2o3.github.io/js-demo/canvas/Roulette/)
 - [線形グラデーション](https://sapphire-al2o3.github.io/js-demo/canvas/LinearGradient/)
+- [Canvas Pattern](https://sapphire-al2o3.github.io/js-demo/canvas/CanvasPattern/)
 
 # Image Processing
 
