@@ -11,12 +11,12 @@
         this.stroke();
     };
     function distance(a, b) {
-        var dx = b.x - a.x,
+        let dx = b.x - a.x,
             dy = b.y - a.y;
         return dx * dx + dy * dy;
     }
     
-    var canvas = document.getElementById('canvas'),
+    let canvas = document.getElementById('canvas'),
         ctx = canvas.getContext('2d'),
         width = canvas.width,
         height = canvas.height,
@@ -45,13 +45,13 @@
             }
         }
         
-        var e = p1;
-        //					if(e) {
-        for(var i = 1; i < shapes.length; i++) {
-            var dx = shapes[i].x - shapes[i - 1].x,
+        // let e = p1;
+        // if(e) {
+        for(let i = 1; i < shapes.length; i++) {
+            let dx = shapes[i].x - shapes[i - 1].x,
                 dy = shapes[i].y - shapes[i - 1].y,
-                    d = Math.sqrt(distance(shapes[i - 1], shapes[i])) - x,
-                        f = d * k;
+                d = Math.sqrt(distance(shapes[i - 1], shapes[i])) - x,
+                f = d * k;
             
             shapes[i].x -= dx * f;
             shapes[i].y -= dy * f;
@@ -61,10 +61,10 @@
     function render() {
         ctx.clearRect(0, 0, width, height);
         
-        var hit = false;
+        let hit = false;
         
         shapes.forEach(function(e) {
-            var r = 8;
+            let r = 8;
             if(e === p2 || e === p1) return;
             ctx.fillStyle = e === p0 ? '#094' : '#ADD';
             ctx.fillCircle(e.x, e.y, r);
@@ -87,10 +87,10 @@
         render();
     }, 1000 / 30);
     
-    var rect = canvas.getBoundingClientRect();
+    // let rect = canvas.getBoundingClientRect();
     
     canvas.addEventListener('mousedown', function(e) {
-        var rect = e.target.getBoundingClientRect();
+        let rect = e.target.getBoundingClientRect();
         p.x = e.clientX - rect.left;
         p.y = e.clientY - rect.top;
         down = true;
@@ -98,7 +98,7 @@
     }, false);
     
     canvas.addEventListener('mousemove', function(e) {
-        var rect = e.target.getBoundingClientRect();
+        let rect = e.target.getBoundingClientRect();
         p.x = e.clientX - rect.left;
         p.y = e.clientY - rect.top;
         e.stopPropagation();
