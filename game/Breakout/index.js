@@ -585,6 +585,15 @@ function checkBlock() {
     return true;
 }
 
+function limitSpeed() {
+    let l = length(ball.vx, ball.vy);
+    if (l > maxSpeed) {
+        let s = maxSpeed / l;
+        ball.vy = ball.vy * s;
+        ball.vx = ball.vx * s;
+    }
+}
+
 loop((dt) => {
 
     let dx = keyState['ArrowRight'] - keyState['ArrowLeft'];
@@ -656,14 +665,16 @@ loop((dt) => {
             if (dx > 0 || dx < 0) {
                 ball.vx += dx > 0 ? 0.5 : -0.5;
             }
-            let l = length(ball.vx, ball.vy);
-            if (l > maxSpeed) {
-                ball.vy = ball.vy / l * maxSpeed;
-                ball.vx = ball.vx / l * maxSpeed;
-            }
+            // let l = length(ball.vx, ball.vy);
+            // if (l > maxSpeed) {
+            //     ball.vy = ball.vy / l * maxSpeed;
+            //     ball.vx = ball.vx / l * maxSpeed;
+            // }
         }
 
         hitBlock(px, py);
+
+        limitSpeed();
 
         if (checkBlock()) {
             phase = 2;
