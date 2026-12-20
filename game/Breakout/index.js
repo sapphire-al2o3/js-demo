@@ -64,7 +64,7 @@ const stageH = 22;
 const offsetX = 8;
 const offsetY = -24;
 
-const maxSpeed = 4;
+const maxSpeed = 6;
 
 const ball = {
     x: 20,
@@ -525,7 +525,7 @@ function hitBlock(px, py) {
                     }
                     ball.x = p1.x - 0.5;
                     ball.vx *= -1;
-                    break;
+                    return true;
                 }
             } else if (ball.vx < 0) {
                 p1.x = block[i].x + block[i].w;
@@ -539,7 +539,7 @@ function hitBlock(px, py) {
                     }
                     ball.x = p1.x + 0.5;
                     ball.vx *= -1;
-                    break;
+                    return true;
                 }
             }
             
@@ -555,7 +555,7 @@ function hitBlock(px, py) {
                     }
                     ball.y = p1.y - 0.5;
                     ball.vy *= -1;
-                    break;
+                    return true;
                 }
             } else if (ball.vy < 0) {
                 p1.x = block[i].x;
@@ -569,11 +569,13 @@ function hitBlock(px, py) {
                     }
                     ball.y = p1.y + 0.5;
                     ball.vy *= -1;
-                    break;
+                    return true;
                 }
             }
         }
     }
+
+    return false;
 }
 
 function checkBlock() {
@@ -672,7 +674,11 @@ loop((dt) => {
             // }
         }
 
-        hitBlock(px, py);
+        if (hitBlock(px, py)) {
+            const s = 1.05;
+            ball.vy = ball.vy * s;
+            ball.vx = ball.vx * s;
+        }
 
         limitSpeed();
 
