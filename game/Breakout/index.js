@@ -65,12 +65,13 @@ const offsetX = 8;
 const offsetY = -24;
 
 const maxSpeed = 6;
+const defaultSpeed = 3;
 
 const ball = {
     x: 20,
     y: 20,
-    vx: 2,
-    vy: -2
+    vx: 0,
+    vy: -3
 };
 
 const pad = {
@@ -623,8 +624,8 @@ loop((dt) => {
     if (phase == 0 && keyState['Space'] > 0) {
         phase = 1;
         let a = (Math.abs(startAngle - 2)  + 1) * Math.PI / 5 + Math.PI * 0.5;
-        ball.vx =  Math.sin(a) * 3;
-        ball.vy =  Math.cos(a) * 3;
+        ball.vx =  Math.sin(a) * defaultSpeed;
+        ball.vy =  Math.cos(a) * defaultSpeed;
         
         resetKey();
     }
