@@ -26,9 +26,9 @@ window.onload = () => {
     }
 
     let image = ctx.getImageData(0, 0, width, height);
-    const result = ctx.createImageData(width, height);
+    let result = ctx.createImageData(width, height);
     let data = image.data;
-    const ret = result.data;
+    let ret = result.data;
     let interporation = true;
     let checkerboard = false;
 
@@ -148,4 +148,21 @@ window.onload = () => {
         data = image.data;
         render();
     }), false);
+
+    function loadImage(bitmap) {
+        width = canvas.width = bitmap.width;
+        height = canvas.height = bitmap.height;
+        
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(bitmap, 0, 0);
+
+        image = ctx.getImageData(0, 0, width, height);
+        result = ctx.createImageData(width, height);
+        data = image.data;
+        ret = result.data;
+        render();
+    }
+
+    setDropImage(canvas, loadImage);
+    setDropImage(img, loadImage);
 };
