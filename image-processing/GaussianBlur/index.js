@@ -141,12 +141,13 @@ window.onload = () => {
         render();
     }, 0));
 
-    setDropImage(canvas, (bitmap) => {
+    setDropImage(document, (bitmap) => {
         w = canvas.width = bitmap.width;
         h = canvas.height = bitmap.height;
         
         ctx.clearRect(0, 0, w, h);
         ctx.drawImage(bitmap, 0, 0);
+
         image = ctx.getImageData(0, 0, w, h);
         result = ctx.createImageData(w, h);
         temp = ctx.createImageData(w, h);
